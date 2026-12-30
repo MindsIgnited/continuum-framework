@@ -37,10 +37,10 @@ configurations {
     }
 }
 
-// The Boot BOM manages Netty below what Vert.x was built against, and the gap is a NoSuchMethodError on
-// the event loop the first time a client upgrades to HTTP/2 - which nothing speaking HTTP/1.1 ever
-// sees. Overriding the BOM's property keeps the whole Netty set at the version Vert.x asks for
-// (vertx-dependencies <netty.version>). Structures pins the same version and covers it with a test.
+// Netty must never resolve below what Vert.x was built against (vertx-dependencies <netty.version>): the
+// gap is a NoSuchMethodError on the event loop the first time a client upgrades to HTTP/2 - which nothing
+// speaking HTTP/1.1 ever sees. The Boot BOM has lagged Vert.x before, so its property is overridden to keep
+// the whole Netty set at a version that is at least the one Vert.x asks for.
 ext['netty.version'] = nettyVersion
 
 dependencyManagement {
